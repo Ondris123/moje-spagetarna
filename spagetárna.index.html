@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Špagetárna Kroměříž</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:   #1a2e1e;
+    --forest-light: #2a4030;
+    --cream:    #f5efe6;
+    --cream-dark: #ece4d8;
+    --gold:     #c8a96e;
+    --gold-light: #dfc090;
+    --tomato:   #b83d2e;
+    --white:    #fdfaf6;
+    --text-dark: #1a1a14;
+    --text-mid:  #4a4a3a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: transparent;
+    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26,46,30,0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(245,239,230,0.85);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--forest) !important;
+    padding: 9px 22px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--forest) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    background: var(--forest);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://www.spagetarna.eu/images/hero-bg.jpeg') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 12s ease-out forwards;
+  }
+  @keyframes heroZoom { to { transform: scale(1); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(26,46,30,0.25) 0%,
+      rgba(26,46,30,0.15) 40%,
+      rgba(10,18,12,0.75) 100%
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 64px 80px;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 28px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,239,230,0.8);
+    margin-bottom: 44px;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold);
+    color: var(--forest);
+    padding: 14px 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(245,239,230,0.5);
+    color: var(--cream);
+    padding: 14px 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(200,169,110,0.1); }
+
+  .hero-info {
+    position: absolute; right: 64px; bottom: 80px; z-index: 2;
+    text-align: right;
+  }
+  .hero-info-item {
+    color: rgba(245,239,230,0.7);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+  }
+  .hero-info-item strong { color: var(--cream); font-weight: 500; }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--gold);
+    overflow: hidden;
+    padding: 13px 0;
+  }
+  .ticker-inner {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-inner span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--forest);
+    padding: 0 40px;
+  }
+  .ticker-inner span::after {
+    content: '✦';
+    margin-left: 40px;
+    font-style: normal;
+    font-size: 0.6rem;
+    vertical-align: middle;
+    opacity: 0.5;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 64px; }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--tomato); }
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-mid);
+    max-width: 560px;
+  }
+
+  /* ── ABOUT SPLIT ── */
+  .about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px 64px;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.08) contrast(1.05);
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -28px; right: -28px;
+    width: 120px; height: 120px;
+    background: var(--forest);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 12px;
+  }
+  .about-badge .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .about-badge .small { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,239,230,0.7); margin-top: 4px; }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-top: 48px;
+  }
+  .feat {
+    padding: 20px 0;
+    border-top: 1px solid var(--cream-dark);
+  }
+  .feat-icon { font-size: 1.4rem; margin-bottom: 10px; }
+  .feat-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--text-dark); }
+  .feat-desc { font-size: 0.8rem; line-height: 1.6; color: var(--text-mid); }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--white); }
+  .menu-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 64px;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .menu-tabs {
+    display: flex; gap: 4px;
+    background: var(--cream);
+    padding: 5px;
+    border-radius: 4px;
+  }
+  .tab-btn {
+    padding: 9px 20px;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text-mid);
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--forest);
+    color: var(--cream);
+  }
+  .tab-btn:hover:not(.active) { background: var(--cream-dark); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+  .menu-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: default;
+  }
+  .menu-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    display: block;
+    filter: brightness(0.9) saturate(1.1);
+  }
+  .menu-card:hover img { transform: scale(1.06); }
+  .menu-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,18,12,0.88) 0%, rgba(10,18,12,0.1) 55%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 24px;
+    transition: background 0.4s;
+  }
+  .menu-card:hover .menu-card-overlay {
+    background: linear-gradient(to top, rgba(10,18,12,0.94) 0%, rgba(10,18,12,0.3) 65%, transparent 100%);
+  }
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .menu-card-desc {
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: rgba(245,239,230,0.7);
+    margin-bottom: 12px;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s;
+    opacity: 0;
+  }
+  .menu-card:hover .menu-card-desc { max-height: 100px; opacity: 1; }
+  .menu-card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .menu-card-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--tomato);
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+
+  /* Tab content */
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 2px; }
+
+  /* ── SPECIALITY HIGHLIGHT ── */
+  .highlight {
+    background: var(--forest);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+    overflow: hidden;
+  }
+  .highlight-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85) saturate(1.2);
+  }
+  .highlight-content {
+    padding: 80px 64px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .highlight .section-label { color: var(--gold-light); }
+  .highlight .section-title { color: var(--cream); }
+  .highlight .section-title em { color: var(--gold); }
+  .highlight .section-body { color: rgba(245,239,230,0.75); }
+  .highlight-price {
+    margin-top: 40px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .highlight-price .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .highlight-price .currency {
+    font-size: 1rem;
+    color: rgba(245,239,230,0.5);
+    font-weight: 300;
+  }
+
+  /* ── INFO STRIP ── */
+  .info-strip {
+    background: var(--cream-dark);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    divide: row;
+  }
+  .info-item {
+    padding: 60px 48px;
+    border-right: 1px solid rgba(26,46,30,0.1);
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .info-item:last-child { border-right: none; }
+  .info-icon {
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .info-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .info-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+  .info-detail {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--tomato);
+    text-align: center;
+    padding: 80px 64px;
+  }
+  .cta-banner .section-label { color: rgba(245,239,230,0.7); }
+  .cta-banner .section-title { color: var(--white); margin-bottom: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .cta-banner .section-body { color: rgba(255,255,255,0.8); margin: 0 auto 40px; text-align: center; }
+  .cta-banner .btn-primary { background: var(--white); color: var(--tomato); }
+  .cta-banner .btn-primary:hover { background: var(--cream); }
+  .cta-phone {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    display: block;
+    margin-top: 24px;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s;
+  }
+  .cta-phone:hover { opacity: 0.8; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--forest);
+    color: rgba(245,239,230,0.6);
+    padding: 60px 64px 40px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 48px;
+  }
+  .footer-brand .nav-logo { display: block; margin-bottom: 16px; font-size: 1.6rem; }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(245,239,230,0.5);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .footer-social { display: flex; gap: 14px; }
+  .footer-social a {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(245,239,230,0.2);
+    border-radius: 50%;
+    color: rgba(245,239,230,0.6);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .footer-social a:hover { border-color: var(--gold); color: var(--gold); background: rgba(200,169,110,0.1); }
+  .footer-col-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: rgba(245,239,230,0.6);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--cream); }
+  .footer-col p { font-size: 0.88rem; line-height: 1.8; }
+  .footer-col p strong { color: var(--cream); font-weight: 500; }
+  .footer-bottom {
+    grid-column: 1 / -1;
+    padding-top: 32px;
+    border-top: 1px solid rgba(245,239,230,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem;
+  }
+  .footer-bottom a { color: rgba(245,239,230,0.5); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, .about, footer { padding: 64px 24px; }
+    .hero-content { padding: 0 24px 60px; }
+    .hero-info { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .about-badge { right: 16px; bottom: -20px; }
+    .highlight { grid-template-columns: 1fr; }
+    .highlight img { height: 300px; }
+    .info-strip { grid-template-columns: 1fr; }
+    .info-item { border-right: none; border-bottom: 1px solid rgba(26,46,30,0.1); padding: 40px 24px; }
+    footer { grid-template-columns: 1fr; gap: 32px; }
+    .menu-tabs { overflow-x: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg { animation: none; }
+    .ticker-inner { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><span>Špagetárna</span></a>
+  <ul class="nav-links">
+    <li><a href="#o-nas">O nás</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="tel:+420776007330" class="nav-cta">☎ Objednat</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="uvod">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Milíčovo náměstí · Kroměříž</div>
+    <h1 class="hero-title">
+      Pravá chuť<br><em>Itálie</em><br>u vás za rohem
+    </h1>
+    <p class="hero-subtitle">
+      Špagety vyrobené vlastníma rukama, z čerstvých surovin, podle tradičních receptur.
+      Každý den, každé jídlo — s láskou.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Prohlédnout menu →</a>
+      <a href="tel:+420776007330" class="btn-outline">☎ Telefonická objednávka</a>
+    </div>
+  </div>
+  <div class="hero-info">
+    <div class="hero-info-item"><strong>Po – Pá</strong> · 10:30 – 17:00</div>
+    <div class="hero-info-item"><strong>Sobota</strong> · 10:30 – 15:00</div>
+    <div class="hero-info-item"><strong>Neděle</strong> · zavřeno</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>Čerstvé těstoviny vlastní výroby</span>
+    <span>Domácí tiramisu</span>
+    <span>Tradiční italské receptury</span>
+    <span>Bezlepkové varianty na objednávku</span>
+    <span>Buon appetito</span>
+    <span>Malý kousek Itálie v Kroměříži</span>
+    <span>Čerstvé těstoviny vlastní výroby</span>
+    <span>Domácí tiramisu</span>
+    <span>Tradiční italské receptury</span>
+    <span>Bezlepkové varianty na objednávku</span>
+    <span>Buon appetito</span>
+    <span>Malý kousek Itálie v Kroměříži</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about" id="o-nas">
+  <div class="about-visual">
+    <img src="https://www.spagetarna.eu/images/about-img.png" alt="Špagetárna — prostředí restaurace" class="about-img" />
+    <div class="about-badge">
+      <div class="big">🍝</div>
+      <div class="small">Vlastní výroba</div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">Náš příběh</div>
+    <h2 class="section-title">Vaříme s láskou,<br><em>poctivě</em></h2>
+    <p class="section-body">
+      Vítejte ve Špagetárně — nové italské zastávce na Milíčově náměstí v Kroměříži.
+      Špagety si vyrábíme sami, přímo v naší kuchyni, z kvalitních surovin a podle tradičních receptur.
+      Cílem je, aby se u nás cítil každý host jako v pravé italské trattorie.
+    </p>
+    <div class="about-features">
+      <div class="feat">
+        <div class="feat-icon">🌾</div>
+        <div class="feat-title">Vlastní výroba pasta</div>
+        <div class="feat-desc">Těstoviny připravujeme ručně každý den.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🌿</div>
+        <div class="feat-title">Čerstvé suroviny</div>
+        <div class="feat-desc">Poctivé ingredience bez kompromisů.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🚫🌾</div>
+        <div class="feat-title">Bezlepkové varianty</div>
+        <div class="feat-desc">Na objednávku — špagety i gnocchi.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">☕</div>
+        <div class="feat-title">Skvělá káva & dezerty</div>
+        <div class="feat-desc">Domácí tiramisu a prosecco.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-label">Co u nás najdete</div>
+      <h2 class="section-title" style="margin-bottom:0">Naše menu</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="switchTab('pasta')">Pasta</button>
+      <button class="tab-btn" onclick="switchTab('gnocchi')">Gnocchi & Lasagne</button>
+      <button class="tab-btn" onclick="switchTab('dezerty')">Dezerty & Nápoje</button>
+    </div>
+  </div>
+
+  <!-- PASTA -->
+  <div class="tab-content active" id="tab-pasta">
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/f1.png" alt="Bolognese" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Spaghetti alla Bolognese</div>
+        <div class="menu-card-desc">Pomalu vařené ragú z hovězího a vepřového masa s kořenovou zeleninou, rajčaty a červeným vínem.</div>
+        <div class="menu-card-price">159 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/car.png" alt="Carbonara" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Klasika</div>
+        <div class="menu-card-name">Spaghetti alla Carbonara</div>
+        <div class="menu-card-desc">Tradiční římská klasika — sametová omáčka z vajec, Pecorino a křupavého guanciale.</div>
+        <div class="menu-card-price">165 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/f3.png" alt="Burrata" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Spaghetti alla Burrata</div>
+        <div class="menu-card-desc">Rajčatový základ, krémová burrata, sušená rajčata a bazalkové pesto.</div>
+        <div class="menu-card-price">179 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/p11.png" alt="Pomodoro" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Spaghetti al Pomodoro</div>
+        <div class="menu-card-desc">Vyzrálá rajčata, olivový olej, česnek a čerstvá bazalka s parmazánem.</div>
+        <div class="menu-card-price">139 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/B22.png" alt="Pollo" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Spaghetti al Pollo</div>
+        <div class="menu-card-desc">Smetanová omáčka s parmazánem, česnekem, bylinkami a kuřecím masem.</div>
+        <div class="menu-card-price">155 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/f6.png" alt="Aglio Olio" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Spaghetti Aglio, Olio e Peperoncino</div>
+        <div class="menu-card-desc">Orestovaný česnek na olivovém oleji, chilli, čerstvá petrželka a parmazán.</div>
+        <div class="menu-card-price">139 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/ssyr.png" alt="Ai Formaggi" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Spaghetti ai Formaggi</div>
+        <div class="menu-card-desc">Krémová omáčka ze směsi italských sýrů, smetana, česnek, čerstvě mletý pepř.</div>
+        <div class="menu-card-price">145 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/bb22.png" alt="Prosciutto" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Spaghetti al Prosciutto</div>
+        <div class="menu-card-desc">Lehká rajčatová omáčka s jemnými plátky prosciutta a hoblinkami parmazánu.</div>
+        <div class="menu-card-price">155 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/aaa111.png" alt="Pomodoro e Pollo" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Spaghetti al Pomodoro e Pollo</div>
+        <div class="menu-card-desc">Rajčatová omáčka s česnekem a bazalkou, doplněná šťavnatým kuřecím masem.</div>
+        <div class="menu-card-price">155 Kč</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GNOCCHI & LASAGNE -->
+  <div class="tab-content" id="tab-gnocchi">
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/f4.png" alt="Lasagne Bolognese" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Specialita</div>
+        <div class="menu-card-name">Lasagne alla Bolognese</div>
+        <div class="menu-card-desc">Vrstvené těstoviny, domácí boloňská omáčka, bešamel, zapečené se sýrem.</div>
+        <div class="menu-card-price">175 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/pp1.png" alt="Tortellini Formaggi" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Tortellini ai Formaggi</div>
+        <div class="menu-card-desc">Jemné tortellini plněné sýrovou směsí v krémové sýrové omáčce s parmazánem.</div>
+        <div class="menu-card-price">145 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/B23.png" alt="Tortellini Carne" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Tortellini con Carne</div>
+        <div class="menu-card-desc">Tortellini plněné masovou směsí v rajčatové omáčce s česnekem a bazalkou.</div>
+        <div class="menu-card-price">145 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/B33.png" alt="Gnocchi Formaggi" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Gnocchi ai Formaggi</div>
+        <div class="menu-card-desc">Bramborové gnocchi v krémové sýrové omáčce s česnekem a parmazánem.</div>
+        <div class="menu-card-price">145 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/S21.png" alt="Gnocchi Pollo Spinaci" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Gnocchi con Pollo e Spinaci</div>
+        <div class="menu-card-desc">Gnocchi v krémové omáčce se špenátem a šťavnatými kousky kuřecího masa.</div>
+        <div class="menu-card-price">165 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/LL11.png" alt="Gnocchi Pomodoro Pollo" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Gnocchi al Pomodoro e Pollo</div>
+        <div class="menu-card-desc">Bramborové gnocchi v rajčatové omáčce s kuřecím masem a parmazánem.</div>
+        <div class="menu-card-price">155 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/n4.png" alt="Gnocchi Formaggi Pollo" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Gnocchi ai Formaggi e Pollo</div>
+        <div class="menu-card-desc">Bramborové gnocchi v sýrové omáčce doplněné šťavnatým kuřecím masem.</div>
+        <div class="menu-card-price">155 Kč</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEZERTY & NÁPOJE -->
+  <div class="tab-content" id="tab-dezerty">
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/f5.png" alt="Tiramisu" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Domácí</div>
+        <div class="menu-card-name">Domácí tiramisu</div>
+        <div class="menu-card-desc">Piškoty nasáklé kávou a amarettem, nadýchaný krém a šlehačka — poctivý dezert z vlastní kuchyně.</div>
+        <div class="menu-card-price">65 Kč</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/ff45.png" alt="Káva" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Káva & Teplé nápoje</div>
+        <div class="menu-card-desc">Espresso, cappuccino, latté, macchiato. Horká čokoláda i čaj.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/XX22.png" alt="Prosecco" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Prosecco & Lambrusco</div>
+        <div class="menu-card-desc">Osvěžující sklenka s bublinkami nebo lehké ovocné Lambrusco. V zimě i svařené víno.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/drink1.png" alt="Aperol Spritz" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Oblíbené</div>
+        <div class="menu-card-name">Aperol Spritz</div>
+        <div class="menu-card-desc">Hořkosladký Aperol, prosecco, perlivá voda, led a čerstvý pomeranč.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/cola.png" alt="Nealkoholické nápoje" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Nealkoholické nápoje</div>
+        <div class="menu-card-desc">Vody, Coca-Cola, limonády ZON, energetické nápoje i nealkoholické pivo.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://www.spagetarna.eu/images/pivo.png" alt="Alkoholické nápoje" loading="lazy" />
+      <div class="menu-card-overlay">
+        <div class="menu-card-name">Alkoholické nápoje</div>
+        <div class="menu-card-desc">Pivo v plechu a Frisco chlazené přímo z lednice.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT: Tiramisu -->
+<div class="highlight">
+  <img src="https://www.spagetarna.eu/images/f5.png" alt="Domácí tiramisu" />
+  <div class="highlight-content">
+    <div class="section-label">Sladká tečka</div>
+    <h2 class="section-title">Domácí<br><em>Tiramisu</em></h2>
+    <p class="section-body">
+      Jemně vrstvené piškoty nasáklé kávou a amarettem, nadýchaný mascarpone krém a šlehačka.
+      Každý kousek vzniká v naší kuchyni s důrazem na čerstvost — ideální s šálkem espresso nebo sklenkou prosecca.
+    </p>
+    <div class="highlight-price">
+      <span class="price">65</span>
+      <span class="currency">Kč / porce</span>
+    </div>
+  </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-strip" id="kontakt">
+  <div class="info-item">
+    <div class="info-icon">📍</div>
+    <div class="info-label">Adresa</div>
+    <div class="info-value">Milíčovo náměstí<br>Kroměříž</div>
+    <div class="info-detail">
+      <a href="https://www.google.com/maps/place/%C5%A0paget%C3%A1rna/@49.2969729,17.391956,17.25z" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: none;">Zobrazit na mapě →</a>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">🕐</div>
+    <div class="info-label">Otevírací doba</div>
+    <div class="info-value">Po – Pá: 10:30 – 17:00</div>
+    <div class="info-detail">
+      <strong>Sobota:</strong> 10:30 – 15:00<br>
+      <strong>Neděle:</strong> zavřeno
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">📞</div>
+    <div class="info-label">Kontakt</div>
+    <div class="info-value"><a href="tel:+420776007330" style="color:inherit;text-decoration:none;">+420 776 007 330</a></div>
+    <div class="info-detail">
+      Telefonické objednávky · připravíme vám jídlo na vámi zvolený čas k vyzvednutí.<br>
+      <a href="mailto:info@spagetarna.eu" style="color:var(--gold);">info@spagetarna.eu</a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="section-label">Objednat předem</div>
+  <h2 class="section-title">Zavolejte a jídlo bude čekat</h2>
+  <p class="section-body">Objednávejte telefonicky — připravíme vám čerstvé těstoviny na přesný čas. Bezlepkové varianty na objednávku.</p>
+  <a href="tel:+420776007330" class="cta-phone">+420 776 007 330</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo"><span>Špagetárna</span></a>
+    <p class="footer-tagline">Malý kousek Itálie<br>v srdci Kroměříže.</p>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/profile.php?id=61580333164573" target="_blank" rel="noopener" title="Facebook">f</a>
+      <a href="https://www.instagram.com/spagetarna_kromeriz" target="_blank" rel="noopener" title="Instagram">ig</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Navigace</div>
+    <ul>
+      <li><a href="#uvod">Úvod</a></li>
+      <li><a href="#o-nas">O nás</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Informace</div>
+    <p>
+      <strong>Adresa:</strong><br>
+      Milíčovo náměstí, Kroměříž<br><br>
+      <strong>Telefon:</strong><br>
+      <a href="tel:+420776007330" style="color:rgba(245,239,230,0.6);">+420 776 007 330</a><br><br>
+      <strong>E-mail:</strong><br>
+      <a href="mailto:info@spagetarna.eu" style="color:rgba(245,239,230,0.6);">info@spagetarna.eu</a>
+    </p>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Špagetárna Kroměříž</span>
+    <span>Čerstvé těstoviny každý den</span>
+  </div>
+</footer>
+
+<script>
+// Sticky nav
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Menu tabs
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`[onclick="switchTab('${name}')"]`).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// Scroll reveal (lightweight)
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.menu-card, .feat, .info-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
